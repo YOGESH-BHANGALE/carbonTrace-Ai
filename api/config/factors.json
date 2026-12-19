@@ -1,0 +1,45 @@
+{
+  "version_id": "v1.0-illustrative-2026-12-19",
+  "status": "ILLUSTRATIVE_TEST_ASSUMPTION",
+  "disclaimer": "These emission factors, energy tariffs, and steam enthalpy values are illustrative assumptions for hackathon testing and verification — NOT official national grid or utility factors.",
+  "applicable_date": "2026-12-19",
+  "source": "Thermax InnoMax 2.0 CarbonTrace AI Prototype Config (Illustrative)",
+  "grid_emission_factor": {
+    "factor_id": "EF-GRID-ILLUST-01",
+    "value": 0.70,
+    "unit": "kg_CO2e_per_kWh",
+    "scope": "Scope 2",
+    "source": "Illustrative assumption (0.70 kg CO2e/kWh grid)"
+  },
+  "gas_emission_factor": {
+    "factor_id": "EF-GAS-ILLUST-01",
+    "value": 0.20,
+    "unit": "kg_CO2e_per_kWh_LHV",
+    "scope": "Scope 1",
+    "source": "Illustrative assumption (0.20 kg CO2e/kWh gas LHV)"
+  },
+  "grid_tariff": {
+    "factor_id": "TAR-GRID-ILLUST-01",
+    "value": 8.0,
+    "unit": "INR_per_kWh",
+    "source": "Illustrative assumption (INR 8/kWh grid)"
+  },
+  "gas_tariff": {
+    "factor_id": "TAR-GAS-ILLUST-01",
+    "value": 4.0,
+    "unit": "INR_per_kWh_LHV",
+    "source": "Illustrative assumption (INR 4/kWh gas LHV)"
+  },
+  "steam_delta_h_kj_per_kg": {
+    "factor_id": "TH-DH-ILLUST-01",
+    "value": 2160.0,
+    "unit": "kJ_per_kg",
+    "source": "Illustrative enthalpy difference (steam enthalpy − condensate return enthalpy = 2160 kJ/kg → 0.60 kWh_th/kg)"
+  },
+  "boiler_efficiency": {
+    "factor_id": "BLR-EFF-ILLUST-01",
+    "value": 0.80,
+    "unit": "fraction",
+    "source": "Illustrative modeled boiler efficiency (0.80 = 24 kWh_th / 30 kWh_LHV)"
+  }
+}

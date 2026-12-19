@@ -1,0 +1,79 @@
+{
+  "line_id": "L1",
+  "line_name": "Dairy Processing Line 1 (Simulated)",
+  "data_status": "SIMULATED",
+  "sampling_interval_s": 1,
+  "batch_duration_s": 600,
+  "background_load": {
+    "id": "background",
+    "stage": "facility_background",
+    "display_name": "Facility Background Load",
+    "nominal_kw": 2.0,
+    "noise_std_kw": 0.08,
+    "notes": "Constant refrigeration, lighting, and PLC baseload modeled separately from process machines."
+  },
+  "machines": {
+    "mixer": {
+      "display_name": "High-Shear Mixer",
+      "stage": "mixing",
+      "has_steam_branch": true,
+      "states_kw": {
+        "off": { "mean": 0.0, "std": 0.0 },
+        "idle": { "mean": 1.2, "std": 0.12 },
+        "productive": { "mean": 8.5, "std": 0.35 },
+        "suspected_degraded": { "mean": 12.2, "std": 0.45 }
+      },
+      "typical_cycle_s": { "min": 60, "max": 180 },
+      "idle_alert_threshold_s": 45,
+      "notes": "Batch blending vessel with steam jacket."
+    },
+    "pasteurizer_pump": {
+      "display_name": "Pasteurizer Feed Pump",
+      "stage": "pasteurization",
+      "has_steam_branch": true,
+      "states_kw": {
+        "off": { "mean": 0.0, "std": 0.0 },
+        "idle": { "mean": 0.8, "std": 0.08 },
+        "productive": { "mean": 4.6, "std": 0.22 },
+        "suspected_degraded": { "mean": 6.9, "std": 0.30 }
+      },
+      "typical_cycle_s": { "min": 180, "max": 420 },
+      "idle_alert_threshold_s": 45,
+      "notes": "Drives plate heat exchanger fed by shared boiler steam header."
+    },
+    "filler": {
+      "display_name": "Rotary Carton Filler",
+      "stage": "packaging",
+      "has_steam_branch": false,
+      "states_kw": {
+        "off": { "mean": 0.0, "std": 0.0 },
+        "idle": { "mean": 1.8, "std": 0.15 },
+        "productive": { "mean": 14.5, "std": 0.50 },
+        "suspected_degraded": { "mean": 19.2, "std": 0.60 }
+      },
+      "cycle_detection": {
+        "min_cycle_duration_s": 10,
+        "debounce_s": 3,
+        "calibrated_packs_per_cycle": 10
+      },
+      "idle_alert_threshold_s": 30,
+      "notes": "Electric-only packaging line. Cycle counts are only a labeled estimate when calibrated; reported good units always take precedence."
+    }
+  },
+  "boiler": {
+    "id": "shared_boiler",
+    "display_name": "Shared Gas Steam Boiler",
+    "fuel_type": "natural_gas_lhv",
+    "nominal_efficiency": 0.80,
+    "steam_branches": ["mixing", "pasteurization"],
+    "notes": "Proportional fuel split assumes mixing and pasteurization branches cover total boiler output; distribution losses are included in the proportional allocation."
+  },
+  "recipes": {
+    "milk_A": {
+      "display_name": "Whole Milk A (1L Pack)",
+      "target_packs": 100,
+      "nominal_mixer_steam_kg": 10.0,
+      "nominal_pasteurizer_steam_kg": 30.0
+    }
+  }
+}

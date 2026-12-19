@@ -1,0 +1,69 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+}
+
+html,
+body {
+  background-color: #FFFFFF;
+  color: #1A1F36;
+  font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Refined enterprise scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #D5DCE6;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #A3ACB9;
+}
+
+/* Stripe-style subtle range input */
+input[type="range"].ct-range {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 4px;
+  border-radius: 999px;
+  background: #E3E8EE;
+  outline: none;
+  cursor: pointer;
+}
+input[type="range"].ct-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #635BFF;
+  border: 2px solid #FFFFFF;
+  box-shadow: 0 1px 2px rgba(26, 31, 54, 0.25);
+  transition: transform 150ms ease;
+}
+input[type="range"].ct-range::-webkit-slider-thumb:hover {
+  transform: scale(1.1);
+}
+input[type="range"].ct-range::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #635BFF;
+  border: 2px solid #FFFFFF;
+  box-shadow: 0 1px 2px rgba(26, 31, 54, 0.25);
+}

@@ -1,0 +1,24 @@
+# Python / Backend
+api/.venv/
+api/__pycache__/
+**/__pycache__/
+*.py[cod]
+.pytest_cache/
+api/data/*.db
+api/data/*.db-wal
+api/data/*.db-shm
+api/data/*.pkl
+
+# Node / Next.js / Local runtime
+.runtime/
+web/node_modules/
+web/.next/
+web/out/
+web/next-env.d.ts
+*.tsbuildinfo
+
+# OS / Editor
+.DS_Store
+.env
+.env.local
+*.log
